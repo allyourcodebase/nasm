@@ -1,6 +1,6 @@
 .{
     .name = .nasm,
-    .version = "4.0.0-unreleased+3.2",
+    .version = "4.0.0+3.2.0",
     .fingerprint = 0x84b9c9eba567f307, // Changing this has security and trust implications.
     .minimum_zig_version = "0.18.0-dev.1826+b9bd1ca0b",
     .dependencies = .{
