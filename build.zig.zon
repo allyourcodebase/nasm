@@ -2,7 +2,7 @@
     .name = .nasm,
     .version = "4.0.0-unreleased+3.2",
     .fingerprint = 0x84b9c9eba567f307, // Changing this has security and trust implications.
-    .minimum_zig_version = "0.18.0-dev.1826+b9bd1ca0b",
+    .minimum_zig_version = "0.18.0-dev.1813+f034c7617",
     .dependencies = .{
         .nasm = .{
             .url = "https://www.nasm.us/pub/nasm/releasebuilds/3.02/nasm-3.02.tar.gz",
