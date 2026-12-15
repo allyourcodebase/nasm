@@ -1,14 +1,30 @@
 # nasm
 
-This is [nasm](https://www.nasm.us/), packaged for
-[Zig](https://ziglang.org/). The nasm artifact is provided by default, but
-you can also enable the ndisasm binary via an option.
+This is [nasm](https://www.nasm.us/), packaged for [Zig](https://ziglang.org/).
 
-> Note: A previous version of this repository forked nasm and replaced its
-> build system with Zig. However, we now use an external nasm source with a
-> clean `master` branch. The old `master` is still available in the `legacy`
-> branch.
+Provides `nasm` and `ndisasm` executables.
 
-## License
+## Usage
 
-[MIT](./LICENSE)
+1. Update `build.zig.zon`:
+
+```
+zig fetch --save git+https://github.com/allyourcodebase/nasm#4.0.x
+```
+
+2. Update `build.zig`:
+
+```zig
+const run_nasm = nasm: {
+    if (b.systemIntegrationOption("nasm", .{})) {
+        break :nasm b.addSystemCommand(&.{"nasm"});
+    }
+    const nasm_dep = b.dependency("nasm", .{
+        .optimize = .fast,
+    });
+    const nasm_exe = nasm_dep.artifact("nasm");
+    break :nasm b.addRunArtifact(nasm_exe);
+};
+
+_ = run_nasm; // add more args and do something with it
+```

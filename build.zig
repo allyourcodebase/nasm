@@ -22,7 +22,7 @@ pub fn build(b: *std.Build) void {
     const have_htole = if (target.result.os.tag != .windows and !target.result.os.tag.isDarwin()) true else null;
     const config = b.addConfigHeader(.{
         .include_path = "config/config.h",
-        .style = .{ .autoconf_undef = upstream.path("config/config.h.in") },
+        .style = .{ .autoconf_header = upstream.path("config/config.h.in") },
     }, .{
         .ABORT_ON_PANIC = null,
         .AC_APPLE_UNIVERSAL_BUILD = null,
@@ -37,7 +37,7 @@ pub fn build(b: *std.Build) void {
         .CFLAGS_FVISIBILITY_HIDDEN = true,
         .CFLAGS_FWRAPV = true,
         .CFLAGS_G3 = null,
-        .CFLAGS_GGDB3 = true,
+        .CFLAGS_GGDB = null,
         .CFLAGS_O0 = null,
         .CFLAGS_OG = null,
         .CFLAGS_PEDANTIC = true,
@@ -68,6 +68,7 @@ pub fn build(b: *std.Build) void {
         .CFLAGS_WSUGGEST_ATTRIBUTE_NORETURN = null,
         .CFLAGS_WSUGGEST_ATTRIBUTE_PURE = null,
         .CPPFLAGS_WERROR_ATTRIBUTES = true,
+        .HAVE___BUILTIN_UNREACHABLE = true,
         .HAVE_ACCESS = true,
         .HAVE_CANONICALIZE_FILE_NAME = null,
         .HAVE_CPU_TO_LE16 = null,
@@ -79,7 +80,6 @@ pub fn build(b: *std.Build) void {
         .HAVE_DECL_STRNCASECMP = true,
         .HAVE_DECL_STRNICMP = false,
         .HAVE_DECL_STRNLEN = true,
-        .HAVE_DECL_STRRCHRNUL = false,
         .HAVE_DECL_STRSEP = true,
         .HAVE_ENDIAN_H = if (target.result.os.tag != .windows and !target.result.os.tag.isDarwin()) true else null,
         .HAVE_FACCESSAT = true,
@@ -141,7 +141,6 @@ pub fn build(b: *std.Build) void {
         .HAVE_STRNCASECMP = true,
         .HAVE_STRNICMP = null,
         .HAVE_STRNLEN = true,
-        .HAVE_STRRCHRNUL = null,
         .HAVE_STRSEP = if (target.result.os.tag != .windows) true else null,
         .HAVE_STRUCT_STAT = true,
         .HAVE_STRUCT__STATI64 = null,
@@ -430,7 +429,7 @@ const nasm_common_sources = &.{
     "nasmlib/crc64.c",
     // "nasmlib/errfile.c", -- this defines a duplicate symbol
     "nasmlib/file.c",
-    "nasmlib/filename.c",
+    "nasmlib/fileio.c",
     "nasmlib/hashtbl.c",
     "nasmlib/ilog2.c",
     "nasmlib/md5c.c",
@@ -461,11 +460,11 @@ const nasm_common_sources = &.{
     "x86/regvals.c",
 
     "common/common.c",
+    "common/errstubs.c",
 
     "stdlib/snprintf.c",
     "stdlib/strlcpy.c",
     "stdlib/strnlen.c",
-    "stdlib/strrchrnul.c",
     "stdlib/vsnprintf.c",
 
     "macros/macros.c",
@@ -520,9 +519,10 @@ const nasm_asm_sources = &.{
 
 const nasm_disasm_sources = &.{
     "disasm.c",
+    "diserror.c",
     "ndisasm.c",
-    "sync.c",
     "prefix.c",
+    "sync.c",
 };
 
 const elftest64_output_part1 =
