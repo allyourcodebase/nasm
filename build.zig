@@ -22,7 +22,7 @@ pub fn build(b: *std.Build) void {
     const have_htole = if (target.result.os.tag != .windows and !target.result.os.tag.isDarwin()) true else null;
     const config = b.addConfigHeader(.{
         .include_path = "config/config.h",
-        .style = .{ .autoconf_header = upstream.path("config/config.h.in") },
+        .style = .{ .autoconf_undef = upstream.path("config/config.h.in") },
     }, .{
         .ABORT_ON_PANIC = null,
         .AC_APPLE_UNIVERSAL_BUILD = null,
